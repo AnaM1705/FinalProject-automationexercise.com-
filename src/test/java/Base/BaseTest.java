@@ -5,8 +5,8 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.FindBy;
 import org.testng.annotations.BeforeClass;
 
 import java.io.IOException;
@@ -15,7 +15,14 @@ import java.time.Duration;
 public class BaseTest {
 
     public static WebDriver driver;
-    public HomePage homePage;
+    public TopBanner topBanner;
+public HomePage homePage;
+public CartPage cartPage;
+public CheckoutPage checkoutPage;
+public PaymentPage paymentPage;
+public PaymentDonePage paymentDonePage;
+public ProductPage productPage;
+public ProductDetailPage productDetailPage;
     public LoginPage loginPage;
     public SignUpPage signUpPage;
     public AccountCreatedPage accountCreatedPage;
@@ -44,5 +51,15 @@ public class BaseTest {
         JavascriptExecutor js = (JavascriptExecutor) driver;
         js.executeScript("arguments[0].scrollIntoView(true);", element);
     }
+
+
+    //@FindBy(id="dismiss-button-element")
+    @FindBy(className = "continue-prompt-text")
+    public WebElement googleAdCloseBtn;
+
+    public void closeGoogleAd(){
+        googleAdCloseBtn.click();
+    }
+
 
 }

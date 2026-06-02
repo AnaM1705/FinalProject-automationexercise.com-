@@ -2,14 +2,10 @@ package Test;
 
 import Base.BaseTest;
 import Pages.*;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-
-import java.time.Duration;
 
 public class SignUpTest extends BaseTest {
 
@@ -26,7 +22,7 @@ public class SignUpTest extends BaseTest {
         //   ChromeOptions options = new ChromeOptions();
         //  options.addArguments("--guest");
 
-        homePage = new HomePage();
+        topBanner = new TopBanner();
         loginPage = new LoginPage();
         signUpPage = new SignUpPage();
         accountCreatedPage = new AccountCreatedPage();
@@ -35,7 +31,7 @@ public class SignUpTest extends BaseTest {
     }
 
     public void signUp() throws InterruptedException {
-        homePage.clickOnSignUpBtn();
+        topBanner.clickOnSignUpBtn();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 1));
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 2, 1));
         loginPage.clickSignUpBtn();
@@ -64,14 +60,14 @@ public class SignUpTest extends BaseTest {
     }
 
     public void logIn(){
-        homePage.clickOnSignUpBtn();
+        topBanner.clickOnSignUpBtn();
         loginPage.inputEmailLogInField(excelReader.getStringData("LoginFormSignUp", 2, 1));
         loginPage.inputPasswordField(excelReader.getStringData("SignUpForm", 1, 1));
         loginPage.clickLoginBtn();
     }
 
     public void logOut(){
-        homePage.clickOnLogoutBtn();
+        topBanner.clickOnLogoutBtn();
     }
 
 
@@ -128,15 +124,15 @@ public class SignUpTest extends BaseTest {
         Thread.sleep(2000);
         //Assertions
         //if logout button is available
-        Assert.assertTrue(homePage.logOutBtn.isDisplayed());
+        Assert.assertTrue(topBanner.logOutBtn.isDisplayed());
 
         //if delete account button is available
-        Assert.assertTrue(homePage.deleteAcountBtn.isDisplayed());
+        Assert.assertTrue(topBanner.deleteAcountBtn.isDisplayed());
         //if our username is displayed
-        // System.out.println(homePage.accountIcon.getText());
-        Assert.assertTrue(homePage.accountIcon.isDisplayed());
-//        Assert.assertEquals(homePage.accountIcon.getText(), excelReader.getStringData("LoginFormSignUp", 1,1));
-//        Assert.assertEquals(homePage.accountIcon.getText(), excelReader.getStringData("LoginFormSignUp", 1,1));
+        // System.out.println(topBanner.accountIcon.getText());
+        Assert.assertTrue(topBanner.accountIcon.isDisplayed());
+//        Assert.assertEquals(topBanner.accountIcon.getText(), excelReader.getStringData("LoginFormSignUp", 1,1));
+//        Assert.assertEquals(topBanner.accountIcon.getText(), excelReader.getStringData("LoginFormSignUp", 1,1));
 
 
         //
@@ -148,13 +144,13 @@ public class SignUpTest extends BaseTest {
       logOut();
 
         Thread.sleep(2000);
-        Assert.assertTrue(homePage.signUpBtn.isDisplayed());
+        Assert.assertTrue(topBanner.signUpBtn.isDisplayed());
     }
 
 
     @Test
     public void userCantCreateANewProfileWithExistingEmail() {
-        homePage.clickOnSignUpBtn();
+        topBanner.clickOnSignUpBtn();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 1));
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 2, 1));
         loginPage.clickSignUpBtn();
@@ -166,7 +162,7 @@ public class SignUpTest extends BaseTest {
 
     @Test
     public void userCantSignUpWithoutName() {
-        homePage.clickOnSignUpBtn();
+        topBanner.clickOnSignUpBtn();
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 2, 1));
         loginPage.clickSignUpBtn();
         Assert.assertTrue(loginPage.loginBtn.isDisplayed());
@@ -176,7 +172,7 @@ public class SignUpTest extends BaseTest {
 
     @Test
     public void userCantSignUpWithoutEmail() {
-        homePage.clickOnSignUpBtn();
+        topBanner.clickOnSignUpBtn();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 1));
         loginPage.clickSignUpBtn();
         Assert.assertTrue(loginPage.loginBtn.isDisplayed());
@@ -186,7 +182,7 @@ public class SignUpTest extends BaseTest {
 
     @Test
     public void userCantSignUpWithInvalidNameFormat() {
-        homePage.clickOnSignUpBtn();
+        topBanner.clickOnSignUpBtn();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 2));
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 2, 1));
         loginPage.clickSignUpBtn();
@@ -197,7 +193,7 @@ public class SignUpTest extends BaseTest {
 
     @Test
     public void userCantSignUpWithInvalidEmailFormat1() {
-        homePage.clickOnSignUpBtn();
+        topBanner.clickOnSignUpBtn();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 1));
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 4, 3));
         loginPage.clickSignUpBtn();
@@ -208,7 +204,7 @@ public class SignUpTest extends BaseTest {
 
     @Test
     public void userCantSignUpWithInvalidEmailFormat2() {
-        homePage.clickOnSignUpBtn();
+        topBanner.clickOnSignUpBtn();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 1));
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 1, 3));
         loginPage.clickSignUpBtn();
@@ -219,7 +215,7 @@ public class SignUpTest extends BaseTest {
 
     @Test
     public void userCantSignUpWithInvalidEmailDomainFormat1() {
-        homePage.clickOnSignUpBtn();
+        topBanner.clickOnSignUpBtn();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 1));
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 2, 3));
         loginPage.clickSignUpBtn();
@@ -230,7 +226,7 @@ public class SignUpTest extends BaseTest {
 
     @Test
     public void userCantSignUpWithInvalidEmailDomainFormat2() {
-        homePage.clickOnSignUpBtn();
+        topBanner.clickOnSignUpBtn();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 1));
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 4, 3));
         loginPage.clickSignUpBtn();
@@ -242,7 +238,7 @@ public class SignUpTest extends BaseTest {
 
     @Test(priority = 3)
     public void userCantLogInWithoutEmail() {
-        homePage.clickOnSignUpBtn();
+        topBanner.clickOnSignUpBtn();
         loginPage.inputPasswordField(excelReader.getStringData("SignUpForm", 1, 1));
         loginPage.clickLoginBtn();
         //asertacije
@@ -257,7 +253,7 @@ public class SignUpTest extends BaseTest {
 
     @Test(priority = 4)
     public void userCantLogInWithoutPassword() {
-        homePage.clickOnSignUpBtn();
+        topBanner.clickOnSignUpBtn();
         loginPage.inputEmailLogInField(excelReader.getStringData("LoginFormSignUp", 2, 1));
         loginPage.clickLoginBtn();
         //asertacije
@@ -278,17 +274,17 @@ public class SignUpTest extends BaseTest {
         Thread.sleep(2000);
         //Assertions
         //if logout button is available
-        Assert.assertTrue(homePage.logOutBtn.isDisplayed());
+        Assert.assertTrue(topBanner.logOutBtn.isDisplayed());
         //if delete account button is available
-        Assert.assertTrue(homePage.deleteAcountBtn.isDisplayed());
+        Assert.assertTrue(topBanner.deleteAcountBtn.isDisplayed());
         //if our username is displayed
-        Assert.assertTrue(homePage.accountIcon.isDisplayed());
+        Assert.assertTrue(topBanner.accountIcon.isDisplayed());
     }
 
 
     @Test(priority = 6)
     public void userCanDeleteAccount() {
-        homePage.clickOnDeleteAccount();
+        topBanner.clickOnDeleteAccount();
 
         //assertacije
         //da li postoji tekst da je obrisan nalog
@@ -299,7 +295,7 @@ public class SignUpTest extends BaseTest {
         deleteAccountPage.clickContinueBtn();
 
         //na homepagu da li postoji login dugme
-        Assert.assertTrue(homePage.signUpBtn.isDisplayed());
+        Assert.assertTrue(topBanner.signUpBtn.isDisplayed());
 
     }
 
@@ -307,8 +303,8 @@ public class SignUpTest extends BaseTest {
     @AfterTest
     public void tearDown() throws InterruptedException {
         Thread.sleep(3000);
-        driver.manage().deleteAllCookies();
-        driver.quit();
+       driver.manage().deleteAllCookies();
+       driver.quit();
     }
 
 }
