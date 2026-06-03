@@ -13,34 +13,52 @@ public class ProductDetailPage {
     }
 
 @FindBy(className = "view-product")
-    WebElement productImage;
+    public WebElement productImage;
 
     @FindBy(css=".btn.btn-default.cart")
-    WebElement addToCartBtn;
+    public WebElement addToCartBtn;
 
     @FindBy(className = "product-information")
-    WebElement productInformation;
+    public WebElement productInformation;
 
-    @FindBy(className = "modal-body")
-    public WebElement popupBody;
+    @FindBy(id="name")
+    public WebElement contactFormName;
 
-    @FindBy(css=".btn.btn-success.close-modal.btn-block")
-    public WebElement popupContinueShoppingBtn;
+    @FindBy(id="email")
+    public WebElement contactFormEmail;
 
-    @FindBy(linkText = "View Cart")
-    public WebElement popupViewCartBtn;
+    @FindBy(id="review")
+    public WebElement contactFormReview;
+
+    @FindBy(id="button-review")
+    public WebElement contactFormButton;
+
+    @FindBy(css = ".alert-success.alert")
+    public WebElement contactSuccessMessage;
+
+
 
     public void clickOnAddTOCartBtn(){
         addToCartBtn.click();
     }
 
-
-    public void clickOnPopupViewCartBtn(){
-        popupViewCartBtn.click();
+    public void inputNameContactForm(String name){
+        contactFormName.clear();
+        contactFormName.sendKeys(name);
     }
 
-    public void clickOnPopupContinueShoppingBtn(){
-        popupContinueShoppingBtn.click();
+    public void inputEmailContactForm(String email){
+        contactFormEmail.clear();
+        contactFormEmail.sendKeys(email);
+    }
+
+    public void inputReviewContactForm(String review){
+        contactFormReview.clear();
+        contactFormReview.sendKeys(review);
+    }
+
+    public void clickContactFormButton(){
+        contactFormButton.click();
     }
 
 

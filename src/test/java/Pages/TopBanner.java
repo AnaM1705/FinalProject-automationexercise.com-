@@ -23,6 +23,9 @@ public class TopBanner extends BaseTest {
     @FindBy(linkText = "Delete Account")
     public WebElement deleteAcountBtn;
 
+    @FindBy(css="a[href='/contact_us']")
+    public WebElement contactUsBtn;
+
     @FindBy(css = ".fa.fa-user")
     public WebElement accountIcon;
 
@@ -50,6 +53,10 @@ public class TopBanner extends BaseTest {
 
     public void clickOnCartIcon() {
         cartIcon.click();
+    }
+
+    public void clickOnContactUs(){
+        contactUsBtn.click();
     }
 
 

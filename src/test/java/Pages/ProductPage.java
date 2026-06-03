@@ -11,11 +11,4 @@ public class ProductPage {
         PageFactory.initElements(driver, this);
     }
 
-    @FindBy(css="a[data-product-id='1']")
-    public WebElement addToCartBtn1;
-
-    public void clickOnAddToCartBtn1(){
-        addToCartBtn1.click();
-    }
-
 }

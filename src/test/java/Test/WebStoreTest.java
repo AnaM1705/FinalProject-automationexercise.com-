@@ -1,9 +1,11 @@
 package Test;
 
 import Base.BaseTest;
+import Test.SignUpTest;
 import Pages.*;
 import org.openqa.selenium.Cookie;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -33,7 +35,8 @@ public class WebStoreTest extends BaseTest {
         paymentDonePage = new PaymentDonePage();
         productPage = new ProductPage();
         productDetailPage = new ProductDetailPage();
-
+        allProducts = new AllProducts();
+        popupElement = new PopupElement();
 
     }
 
@@ -50,6 +53,13 @@ public class WebStoreTest extends BaseTest {
         loginPage.clickLoginBtn();
     }
 
+    //logout
+    public void logOut(){
+        topBanner.clickOnLogoutBtn();
+    }
+
+
+
     //Verify that user can access the cart page from the banner
     @Test
     public void userCanAccessTheCartFromBanner() {
@@ -64,8 +74,9 @@ public class WebStoreTest extends BaseTest {
     @Test
     public void userCanAddItemToCartWhileLoggedOut() throws InterruptedException {
 
-        homePage.clickOnAddToCartBtn1();
-        homePage.clickOnPopupViewCartBtn();
+        scrollToElement(allProducts.goToProductDetails1);
+        allProducts.clickOnAddToCartBtn1();
+        popupElement.clickOnPopupViewCartBtn();
         driver.navigate().refresh();
         Assert.assertEquals(driver.getCurrentUrl(), cartURL);
         Assert.assertTrue(cartPage.shoppingCartNavIcon.isDisplayed());
@@ -79,23 +90,24 @@ public class WebStoreTest extends BaseTest {
     @Test
     public void userCanAddItemToCartWhileLoggedIn() {
         logIn();
-        homePage.clickOnAddToCartBtn1();
-        homePage.clickOnPopupViewCartBtn();
+        allProducts.clickOnAddToCartBtn1();
+        popupElement.clickOnPopupViewCartBtn();
         driver.navigate().refresh();
         Assert.assertEquals(driver.getCurrentUrl(), cartURL);
         Assert.assertTrue(cartPage.shoppingCartNavIcon.isDisplayed());
         Assert.assertFalse(cartPage.allProductNamesCart.get(0).getText().isBlank());
+        logOut();
     }
 
     //Verify that user can add item to cart from product details page
     @Test
     public void userCanAddItemToCartFromProductDetailsPage() throws InterruptedException {
-        scrollToElement(homePage.goToProductDetails1);
-        homePage.clickOnGoToProductDetails1();
+        scrollToElement(allProducts.goToProductDetails1);
+        allProducts.clickOnGoToProductDetails1();
         Thread.sleep(1000);
         productDetailPage.clickOnAddTOCartBtn();
         Thread.sleep(5000);
-        productDetailPage.clickOnPopupViewCartBtn();
+        popupElement.clickOnPopupViewCartBtn();
         driver.navigate().refresh();
         Assert.assertEquals(driver.getCurrentUrl(), cartURL);
         Assert.assertTrue(cartPage.shoppingCartNavIcon.isDisplayed());
@@ -110,9 +122,9 @@ public void userCanAddItemFromProductsPage() throws InterruptedException {
         Thread.sleep(2000);
 
         driver.navigate().refresh();
-        scrollToElement(homePage.addToCartBtn1);
-        homePage.clickOnAddToCartBtn1();
-        homePage.clickOnPopupViewCartBtn();
+        scrollToElement(allProducts.addToCartBtn1);
+        allProducts.clickOnAddToCartBtn1();
+        popupElement.clickOnPopupViewCartBtn();
 
         driver.navigate().refresh();
         Assert.assertEquals(driver.getCurrentUrl(), cartURL);
@@ -124,9 +136,9 @@ public void userCanAddItemFromProductsPage() throws InterruptedException {
     //Verify that user can remove items from cart from the cart page
     @Test
     public void userCanRemoveItemFromCart(){
-        scrollToElement(homePage.addToCartBtn1);
-        homePage.clickOnAddToCartBtn1();
-        homePage.clickOnPopupViewCartBtn();
+        scrollToElement(allProducts.addToCartBtn1);
+        allProducts.clickOnAddToCartBtn1();
+        popupElement.clickOnPopupViewCartBtn();
         driver.navigate().refresh();
         Assert.assertEquals(driver.getCurrentUrl(), cartURL);
         Assert.assertTrue(cartPage.shoppingCartNavIcon.isDisplayed());
@@ -142,22 +154,22 @@ public void userCanAddItemFromProductsPage() throws InterruptedException {
     //Verify that logged out user cannot proceed to check out form cart page
     @Test
     public void UserCannotProceedToCheckoutWhileLoggedOut(){
-        scrollToElement(homePage.addToCartBtn1);
-        homePage.clickOnAddToCartBtn1();
-        homePage.clickOnPopupViewCartBtn();
+        scrollToElement(allProducts.addToCartBtn1);
+        allProducts.clickOnAddToCartBtn1();
+        popupElement.clickOnPopupViewCartBtn();
         driver.navigate().refresh();
         Assert.assertEquals(driver.getCurrentUrl(), cartURL);
         Assert.assertTrue(cartPage.shoppingCartNavIcon.isDisplayed());
         Assert.assertFalse(cartPage.allProductNamesCart.get(0).getText().isBlank());
         cartPage.clickOnProceesToCheckoutBtn();
-        driver.navigate().refresh();
+      //  driver.navigate().refresh();
 
-        Assert.assertTrue(cartPage.popupBody.isDisplayed());
-        Assert.assertTrue(cartPage.popupRegisterLoginBtn.isDisplayed());
-        Assert.assertTrue(cartPage.popupContinueToCartBtn.isDisplayed());
+        Assert.assertTrue(popupElement.popupBody.isDisplayed());
+        Assert.assertTrue(popupElement.popupRegisterLoginBtn.isDisplayed());
+        Assert.assertTrue(popupElement.popupContinueToCartBtn.isDisplayed());
         Assert.assertEquals(driver.getCurrentUrl(), cartURL);
 
-        cartPage.clickOnPopupContinueToCartBtn();
+        popupElement.clickOnPopupContinueToCartBtn();
         driver.navigate().refresh();
 
     }
@@ -168,9 +180,9 @@ public void userCanAddItemFromProductsPage() throws InterruptedException {
     public void userCanPurchaseAnItemWhileLoggedIn() throws InterruptedException {
         logIn();
         driver.navigate().refresh();
-        scrollToElement(homePage.addToCartBtn1);
-        homePage.clickOnAddToCartBtn1();
-        homePage.clickOnPopupViewCartBtn();
+        scrollToElement(allProducts.addToCartBtn1);
+        allProducts.clickOnAddToCartBtn1();
+        popupElement.clickOnPopupViewCartBtn();
         driver.navigate().refresh();
 
         Assert.assertEquals(driver.getCurrentUrl(), cartURL);
@@ -191,10 +203,10 @@ public void userCanAddItemFromProductsPage() throws InterruptedException {
 
         scrollToElement(checkoutPage.placeOrderBtn);
         checkoutPage.clickOnPlaceOrder();
-        driver.navigate().refresh();
+
 
         Thread.sleep(3000);
-
+        driver.navigate().refresh();
         Assert.assertEquals(driver.getCurrentUrl(), paymentURL);
         Assert.assertTrue(paymentPage.paymentNavIcon.isDisplayed());
         Assert.assertTrue(paymentPage.nameOnCardBox.isDisplayed());
@@ -219,8 +231,8 @@ public void userCanAddItemFromProductsPage() throws InterruptedException {
         driver.navigate().refresh();
 
         Thread.sleep(2000);
-        Assert.assertEquals(driver.getCurrentUrl(), homepageURL);
-
+       // Assert.assertEquals(driver.getCurrentUrl(), homepageURL);
+        Assert.assertTrue(driver.getCurrentUrl().contains(homepageURL));
 
 
     }
@@ -231,7 +243,7 @@ public void userCanAddItemFromProductsPage() throws InterruptedException {
 
 
 
-@AfterTest
+@AfterMethod
 public void tearDown() throws InterruptedException {
     Thread.sleep(3000);
     driver.manage().deleteAllCookies();

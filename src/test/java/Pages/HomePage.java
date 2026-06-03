@@ -21,40 +21,19 @@ public class HomePage extends BaseTest {
     @FindBy(css = ".btn.btn-default.add-to-cart")
     public List<WebElement> addToCartBtnsList;
 
-    @FindBy(className = "modal-body")
-    public WebElement popupBody;
-
-    @FindBy(css=".btn.btn-success.close-modal.btn-block")
-    public WebElement popupContinueShoppingBtn;
-
-  @FindBy(linkText = "View Cart")
-  public WebElement popupViewCartBtn;
-
-@FindBy(css="a[data-product-id='1']")
-public WebElement addToCartBtn1;
-
-@FindBy(css="a[href='/product_details/1']")
-public WebElement goToProductDetails1;
 
 @FindBy(css=".productinfo.text-center")
 public WebElement productInfo;
 
 
-    public void clickOnAddToCartBtn1(){
-        addToCartBtn1.click();
-    }
+@FindBy(id="susbscribe_email")
+public WebElement subscribeForm;
 
-    public void clickOnGoToProductDetails1(){
-        goToProductDetails1.click();
-    }
+@FindBy(id="subscribe")
+public WebElement subscribeBtn;
 
-public void clickOnPopupViewCartBtn(){
-    popupViewCartBtn.click();
-}
-
-    public void clickOnPopupContinueShoppingBtn(){
-        popupContinueShoppingBtn.click();
-    }
+@FindBy(css = ".alert-success.alert")
+public WebElement subscribeSuccessMessage;
 
 
 public void getInfoProducts(){
@@ -65,6 +44,15 @@ public void getInfoProducts(){
             System.out.println(productList.get(i).getLocation());
 
         }
+}
+
+public void inputSubscribeEmail(String email){
+    subscribeForm.clear();
+    subscribeForm.sendKeys(email);
+}
+
+public void clickSubscribeBtn(){
+    subscribeBtn.click();
 }
 
 }

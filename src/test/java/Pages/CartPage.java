@@ -36,14 +36,9 @@ public WebElement cartIsEmptyText;
 @FindBy(css = ".btn.btn-default.check_out")
 public WebElement proceedToCheckoutBtn;
 
-@FindBy(className = "modal-body")
-public WebElement popupBody;
 
-@FindBy(linkText = "Register / Login")
-public WebElement popupRegisterLoginBtn;
 
-@FindBy(css=".btn.btn-success.close-checkout-modal.btn-block")
-public WebElement popupContinueToCartBtn;
+
 
 
 
@@ -65,31 +60,6 @@ public WebElement popupContinueToCartBtn;
     public void clickOnProceesToCheckoutBtn(){
         proceedToCheckoutBtn.click();
     }
-
-    public void clickOnPopupRegisterLoginBtn(){
-        popupRegisterLoginBtn.click();
-    }
-
-    public void clickOnPopupContinueToCartBtn(){
-        popupContinueToCartBtn.click();
-    }
-
-
-
-/*    public void getProductQuantityByName(String name) {
-        for (int i = 0; i < allProductQuantitiesCart.size(); i++) {
-            if (allProductQuantitiesCart.get(i).getText().equals(name)) {
-                allProductQuantitiesCart.get(i).click();
-                break;
-            }
-        }
-    }*/
-
-
-
-
-//get product name by name??
-
 
 
 
