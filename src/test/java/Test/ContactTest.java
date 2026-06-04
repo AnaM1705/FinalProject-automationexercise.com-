@@ -2,17 +2,25 @@ package Test;
 
 import Base.BaseTest;
 import Pages.*;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import java.time.Duration;
+
 public class ContactTest extends BaseTest {
 
 
     @BeforeMethod
     public void setUpPage() {
+
+        driver = new FirefoxDriver();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+        driver.manage().window().maximize();
+        driver.navigate().to("https://automationexercise.com/");
 
         homePage = new HomePage();
         topBanner = new TopBanner();
@@ -24,7 +32,7 @@ public class ContactTest extends BaseTest {
 
     }
 
-    //Verify that user can submit a review on the product detail page
+    //#TC-RC1
     @Test
     public void userCanSubmitReviewProductDetailPage() throws InterruptedException {
         scrollToElement(allProducts.goToProductDetails1);
@@ -48,7 +56,7 @@ public class ContactTest extends BaseTest {
     }
 
 
-    //{Verify that user can send a message through the "Contact us" form
+    //#TC-RC2
     @Test
     public void userCanSendMessageContactForm() {
         topBanner.clickOnContactUs();
@@ -67,7 +75,7 @@ public class ContactTest extends BaseTest {
     }
 
 
-    //{Verify that user can subscribe by filling out the subscription form
+    //#TC-RC3
     @Test
     public void userCanSubscribe() {
         scrollToElement(homePage.subscribeForm);

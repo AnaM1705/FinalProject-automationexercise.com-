@@ -4,11 +4,14 @@ import Base.BaseTest;
 import Test.SignUpTest;
 import Pages.*;
 import org.openqa.selenium.Cookie;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class WebStoreTest extends BaseTest {
 
@@ -22,6 +25,11 @@ public class WebStoreTest extends BaseTest {
 
     @BeforeMethod
     public void setUpPage() {
+
+        driver = new FirefoxDriver();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+        driver.manage().window().maximize();
+        driver.navigate().to("https://automationexercise.com/");
 
         homePage = new HomePage();
         topBanner = new TopBanner();
@@ -60,7 +68,7 @@ public class WebStoreTest extends BaseTest {
 
 
 
-    //Verify that user can access the cart page from the banner
+    //#TC-WS1
     @Test
     public void userCanAccessTheCartFromBanner() {
         goToCartFromBanner();
@@ -70,7 +78,7 @@ public class WebStoreTest extends BaseTest {
 
     }
 
-    //Verify that logged out user can add item to cart from homepage
+    //#TC-WS2
     @Test
     public void userCanAddItemToCartWhileLoggedOut() throws InterruptedException {
 
@@ -85,8 +93,7 @@ public class WebStoreTest extends BaseTest {
 
     }
 
-
-    //Verify that logged in user can add item to cart form homepage
+    //#TC-WS3
     @Test
     public void userCanAddItemToCartWhileLoggedIn() {
         logIn();
@@ -99,7 +106,7 @@ public class WebStoreTest extends BaseTest {
         logOut();
     }
 
-    //Verify that user can add item to cart from product details page
+    //#TC-WS4
     @Test
     public void userCanAddItemToCartFromProductDetailsPage() throws InterruptedException {
         scrollToElement(allProducts.goToProductDetails1);
@@ -115,7 +122,7 @@ public class WebStoreTest extends BaseTest {
     }
 
 
-    //Verify that user can add item to cart from products page
+    //#TC-WS5
     @Test
 public void userCanAddItemFromProductsPage() throws InterruptedException {
         topBanner.clickOnProductsBtn();
@@ -133,7 +140,7 @@ public void userCanAddItemFromProductsPage() throws InterruptedException {
     }
 
 
-    //Verify that user can remove items from cart from the cart page
+    //#TC-WS10
     @Test
     public void userCanRemoveItemFromCart(){
         scrollToElement(allProducts.addToCartBtn1);
@@ -147,11 +154,8 @@ public void userCanAddItemFromProductsPage() throws InterruptedException {
             cartPage.clickOnDeleteBtn();
         }
         Assert.assertTrue(cartPage.cartIsEmptyText.getText().contains("Cart is empty!"));
-
-
-
     }
-    //Verify that logged out user cannot proceed to check out form cart page
+   //#TC-WS12
     @Test
     public void UserCannotProceedToCheckoutWhileLoggedOut(){
         scrollToElement(allProducts.addToCartBtn1);
@@ -175,7 +179,7 @@ public void userCanAddItemFromProductsPage() throws InterruptedException {
     }
 
 
-    //Verify that logged in user can purchase an item
+    //#TC-WS14
     @Test
     public void userCanPurchaseAnItemWhileLoggedIn() throws InterruptedException {
         logIn();

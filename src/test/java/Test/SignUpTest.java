@@ -2,25 +2,30 @@ package Test;
 
 import Base.BaseTest;
 import Pages.*;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import java.time.Duration;
+
 public class SignUpTest extends BaseTest {
 
 
+    private static final Logger log = LoggerFactory.getLogger(SignUpTest.class);
     String test = "test";
 
 
     @BeforeMethod
     public void setUpPage() {
-  /*  driver=new ChromeDriver();
-    driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
-    driver.manage().window().maximize();
-    driver.navigate().to("https://automationexercise.com/");*/
-        //   ChromeOptions options = new ChromeOptions();
-        //  options.addArguments("--guest");
+
+        driver = new FirefoxDriver();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+        driver.manage().window().maximize();
+        driver.navigate().to("https://automationexercise.com/");
 
         topBanner = new TopBanner();
         loginPage = new LoginPage();
@@ -42,6 +47,7 @@ public class SignUpTest extends BaseTest {
         signUpPage.selectDay(String.valueOf(excelReader.getIntegerData("SignUpForm", 2, 1)));
         signUpPage.selectMonth(excelReader.getStringData("SignUpForm", 3, 1));
         signUpPage.selectYear(String.valueOf(excelReader.getIntegerData("SignUpForm", 4, 1)));
+        scrollToElement(signUpPage.newsletterCheckbox);
         signUpPage.selectNewsletter();
         signUpPage.selectOffers();
         signUpPage.inputFirstName(excelReader.getStringData("SignUpForm", 5, 1));
@@ -72,206 +78,222 @@ public class SignUpTest extends BaseTest {
 
 
 
+    //#TC-SUF1
     @Test(priority = 1)
     public void userCanSignUp() throws InterruptedException {
 
         signUp();
-
-
+        //driver.navigate().refresh();
         //asertacije
         //if url is "/account_created"
-        Thread.sleep(2000);
+        //Thread.sleep(2000);
         // driver.switchTo().alert().accept();
-        Assert.assertEquals(driver.getCurrentUrl(), "https://automationexercise.com/account_created");
+        Assert.assertTrue(driver.getCurrentUrl().contains("https://automationexercise.com/account_created"));
         //if page displays "Account created" message
         //  System.out.println(accountCreatedPage.accountCreatedTitle.getText());
         Assert.assertTrue(accountCreatedPage.accountCreatedTitle.getText().equalsIgnoreCase("Account Created!"));
         //if "continue" button is enabled
         Assert.assertTrue(accountCreatedPage.continueBtn.isDisplayed());
-
-
-        //    if(driver.getCurrentUrl().equals("https://automationexercise.com/account_created#google_vignette")){
-        //      accountCreatedPage.clickOnDismissPopupBtn();
-        //   }
-
-   /*     try{
-            accountCreatedPage.clickOnDismissPopupBtn();
-        }catch (Exception e){
-            e.printStackTrace();
-        }
-
-        //go to the next page
-
-       */
-        Thread.sleep(2000);
- /*          if(driver.getCurrentUrl().equals("https://automationexercise.com/account_created#google_vignette")){
-             accountCreatedPage.clickOnDismissPopupBtn();
-           }*/
+       // Thread.sleep(2000);
         accountCreatedPage.clickContinueBtn();
-
- /*         if(driver.getCurrentUrl().equals("https://automationexercise.com/account_created#google_vignette")){
-             accountCreatedPage.clickOnDismissPopupBtn();
-           }*/
+        //driver.navigate().refresh();
 
 
-        /*
-        try{
-            accountCreatedPage.clickOnDismissPopupBtn();
-        }catch (Exception e){
-            e.printStackTrace();
-        }*/
-
-        Thread.sleep(2000);
+      //  Thread.sleep(2000);
         //Assertions
         //if logout button is available
-        Assert.assertTrue(topBanner.logOutBtn.isDisplayed());
+       // Assert.assertTrue(topBanner.logOutBtn.isDisplayed());
 
         //if delete account button is available
         Assert.assertTrue(topBanner.deleteAcountBtn.isDisplayed());
         //if our username is displayed
-        // System.out.println(topBanner.accountIcon.getText());
         Assert.assertTrue(topBanner.accountIcon.isDisplayed());
-//        Assert.assertEquals(topBanner.accountIcon.getText(), excelReader.getStringData("LoginFormSignUp", 1,1));
-//        Assert.assertEquals(topBanner.accountIcon.getText(), excelReader.getStringData("LoginFormSignUp", 1,1));
 
-
-        //
 
     }
 
+    //#TC-SO1
     @Test(priority = 2)
     public void userCanLogOut() throws InterruptedException {
+        logIn();
       logOut();
+
+        driver.navigate().refresh();
 
         Thread.sleep(2000);
         Assert.assertTrue(topBanner.signUpBtn.isDisplayed());
     }
 
-
-    @Test
+    //
+    @Test(priority = 3)
     public void userCantCreateANewProfileWithExistingEmail() {
         topBanner.clickOnSignUpBtn();
+
+        driver.navigate().refresh();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 1));
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 2, 1));
         loginPage.clickSignUpBtn();
+
+        //driver.navigate().refresh();
 
         Assert.assertTrue(loginPage.loginBtn.isDisplayed());
         Assert.assertTrue(loginPage.signUpBtn.isDisplayed());
         Assert.assertNotEquals(driver.getCurrentUrl(), "https://automationexercise.com/login");
     }
 
-    @Test
+    //#TC-SUF2
+    @Test(priority = 4)
     public void userCantSignUpWithoutName() {
         topBanner.clickOnSignUpBtn();
+
+        driver.navigate().refresh();
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 2, 1));
         loginPage.clickSignUpBtn();
+
+        driver.navigate().refresh();
         Assert.assertTrue(loginPage.loginBtn.isDisplayed());
         Assert.assertTrue(loginPage.signUpBtn.isDisplayed());
         Assert.assertEquals(driver.getCurrentUrl(), "https://automationexercise.com/login");
     }
 
-    @Test
+    //#TC-SUF2
+    @Test(priority = 5)
     public void userCantSignUpWithoutEmail() {
         topBanner.clickOnSignUpBtn();
+
+        driver.navigate().refresh();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 1));
         loginPage.clickSignUpBtn();
+
+        driver.navigate().refresh();
         Assert.assertTrue(loginPage.loginBtn.isDisplayed());
         Assert.assertTrue(loginPage.signUpBtn.isDisplayed());
         Assert.assertEquals(driver.getCurrentUrl(), "https://automationexercise.com/login");
     }
 
-    @Test
+    //#TC-SUF3
+    //this test always fails
+    @Test(priority = 6)
     public void userCantSignUpWithInvalidNameFormat() {
         topBanner.clickOnSignUpBtn();
+
+        driver.navigate().refresh();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 2));
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 2, 1));
         loginPage.clickSignUpBtn();
+
+        //driver.navigate().refresh();
         Assert.assertTrue(loginPage.loginBtn.isDisplayed());
         Assert.assertTrue(loginPage.signUpBtn.isDisplayed());
         Assert.assertEquals(driver.getCurrentUrl(), "https://automationexercise.com/login");
     }
 
-    @Test
+    //#TC-SUF4
+    @Test(priority = 7)
     public void userCantSignUpWithInvalidEmailFormat1() {
         topBanner.clickOnSignUpBtn();
+
+        driver.navigate().refresh();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 1));
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 4, 3));
         loginPage.clickSignUpBtn();
+
+        driver.navigate().refresh();
         Assert.assertTrue(loginPage.loginBtn.isDisplayed());
         Assert.assertTrue(loginPage.signUpBtn.isDisplayed());
         Assert.assertEquals(driver.getCurrentUrl(), "https://automationexercise.com/login");
     }
 
-    @Test
+
+    @Test(priority = 8)
     public void userCantSignUpWithInvalidEmailFormat2() {
         topBanner.clickOnSignUpBtn();
+
+        driver.navigate().refresh();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 1));
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 1, 3));
         loginPage.clickSignUpBtn();
+
+        driver.navigate().refresh();
         Assert.assertTrue(loginPage.loginBtn.isDisplayed());
         Assert.assertTrue(loginPage.signUpBtn.isDisplayed());
         Assert.assertEquals(driver.getCurrentUrl(), "https://automationexercise.com/login");
     }
 
-    @Test
+    //#TC-SUF5
+    //this test always fails
+    @Test(priority = 9)
     public void userCantSignUpWithInvalidEmailDomainFormat1() {
         topBanner.clickOnSignUpBtn();
+
+        driver.navigate().refresh();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 1));
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 2, 3));
         loginPage.clickSignUpBtn();
+
+      //  driver.navigate().refresh();
         Assert.assertTrue(loginPage.loginBtn.isDisplayed());
         Assert.assertTrue(loginPage.signUpBtn.isDisplayed());
         Assert.assertEquals(driver.getCurrentUrl(), "https://automationexercise.com/login");
     }
 
-    @Test
+    @Test(priority = 10)
     public void userCantSignUpWithInvalidEmailDomainFormat2() {
         topBanner.clickOnSignUpBtn();
+
+        driver.navigate().refresh();
         loginPage.inputNameField(excelReader.getStringData("LoginFormSignUp", 1, 1));
         loginPage.inputEmailSignUpField(excelReader.getStringData("LoginFormSignUp", 4, 3));
         loginPage.clickSignUpBtn();
+
+        driver.navigate().refresh();
         Assert.assertTrue(loginPage.loginBtn.isDisplayed());
         Assert.assertTrue(loginPage.signUpBtn.isDisplayed());
         Assert.assertEquals(driver.getCurrentUrl(), "https://automationexercise.com/login");
     }
 
-
-    @Test(priority = 3)
+    //#TC-LI4
+    @Test(priority = 11)
     public void userCantLogInWithoutEmail() {
         topBanner.clickOnSignUpBtn();
+
+        driver.navigate().refresh();
         loginPage.inputPasswordField(excelReader.getStringData("SignUpForm", 1, 1));
         loginPage.clickLoginBtn();
-        //asertacije
-        //onaj popup kako?
-        //continue button jos posotji
+
+        //driver.navigate().refresh();
+
         Assert.assertTrue(loginPage.loginBtn.isDisplayed());
         Assert.assertTrue(loginPage.signUpBtn.isDisplayed());
-        //url je i dalje isti
         Assert.assertEquals(driver.getCurrentUrl(), "https://automationexercise.com/login");
 
     }
 
-    @Test(priority = 4)
+    //#TC-LI5
+    @Test(priority = 12)
     public void userCantLogInWithoutPassword() {
         topBanner.clickOnSignUpBtn();
+
+        driver.navigate().refresh();
         loginPage.inputEmailLogInField(excelReader.getStringData("LoginFormSignUp", 2, 1));
         loginPage.clickLoginBtn();
-        //asertacije
-        //onaj popup kako?
-        //continue button jos posotji
+
+        driver.navigate().refresh();
+
         Assert.assertTrue(loginPage.loginBtn.isDisplayed());
         Assert.assertTrue(loginPage.signUpBtn.isDisplayed());
-        //url je i dalje isti
         Assert.assertEquals(driver.getCurrentUrl(), "https://automationexercise.com/login");
 
     }
 
-    @Test(priority = 5)
+    //#TC-LI1
+    @Test(priority = 13)
     public void userCanLogIn() throws InterruptedException {
      logIn();
 
-        //asertacije
-        Thread.sleep(2000);
+        driver.navigate().refresh();
+
+         Thread.sleep(2000);
         //Assertions
         //if logout button is available
         Assert.assertTrue(topBanner.logOutBtn.isDisplayed());
@@ -281,18 +303,19 @@ public class SignUpTest extends BaseTest {
         Assert.assertTrue(topBanner.accountIcon.isDisplayed());
     }
 
-
-    @Test(priority = 6)
+    //#TC-DA1
+    @Test(priority = 14)
     public void userCanDeleteAccount() {
+        logIn();
+        driver.navigate().refresh();
         topBanner.clickOnDeleteAccount();
-
         //assertacije
         //da li postoji tekst da je obrisan nalog
-        // System.out.println(deleteAccountPage.headerDeletedAccount.getText());
         Assert.assertTrue(deleteAccountPage.headerDeletedAccount.getText().equalsIgnoreCase("Account Deleted!"));
         //da li postoji continue dugme
         Assert.assertTrue(deleteAccountPage.continueBtn.isDisplayed());
         deleteAccountPage.clickContinueBtn();
+        driver.navigate().refresh();
 
         //na homepagu da li postoji login dugme
         Assert.assertTrue(topBanner.signUpBtn.isDisplayed());

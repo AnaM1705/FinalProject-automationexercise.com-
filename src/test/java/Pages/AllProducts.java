@@ -1,7 +1,6 @@
 package Pages;
 
 import Base.BaseTest;
-import org.apache.xmlbeans.impl.xb.xsdschema.All;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;

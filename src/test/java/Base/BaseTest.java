@@ -5,12 +5,10 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.FindBy;
 import org.testng.annotations.BeforeClass;
 
 import java.io.IOException;
-import java.time.Duration;
 
 public class BaseTest {
 
@@ -43,10 +41,10 @@ public class BaseTest {
         );
 
         //     driver=new ChromeDriver();
-        driver = new FirefoxDriver();
+        /*driver = new FirefoxDriver();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
         driver.manage().window().maximize();
-        driver.navigate().to("https://automationexercise.com/");
+        driver.navigate().to("https://automationexercise.com/");*/
 
     }
 
@@ -56,7 +54,7 @@ public class BaseTest {
     }
 
 
-    //@FindBy(id="dismiss-button-element")
+
     @FindBy(className = "continue-prompt-text")
     public WebElement googleAdCloseBtn;
 
